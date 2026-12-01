@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAS Bahasa Inggris Kelas X - Quizizz Mode</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Quicksand & Plus Jakarta Sans for playful Quizizz feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top, #2e1065 0%, #170836 60%, #0d0420 100%);
+            min-height: 100vh;
+            color: #ffffff;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        .font-display {
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        /* Quizizz 3D Option Cards */
+        .quiz-card {
+            transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease, opacity 0.25s ease;
+            position: relative;
+        }
+        .quiz-card:hover:not(:disabled) {
+            transform: translateY(-3px);
+            filter: brightness(1.08);
+        }
+        .quiz-card:active:not(:disabled) {
+            transform: translateY(4px);
+        }
+
+        .card-red {
+            background-color: #e11d48;
+            box-shadow: 0 6px 0 #9f1239;
+        }
+        .card-red:active:not(:disabled) {
+            box-shadow: 0 2px 0 #9f1239;
+        }
+
+        .card-blue {
+            background-color: #0284c7;
+            box-shadow: 0 6px 0 #075985;
+        }
+        .card-blue:active:not(:disabled) {
+            box-shadow: 0 2px 0 #075985;
+        }
+
+        .card-teal {
+            background-color: #0d9488;
+            box-shadow: 0 6px 0 #115e59;
+        }
+        .card-teal:active:not(:disabled) {
+            box-shadow: 0 2px 0 #115e59;
+        }
+
+        .card-amber {
+            background-color: #d97706;
+            box-shadow: 0 6px 0 #92400e;
+        }
+        .card-amber:active:not(:disabled) {
+            box-shadow: 0 2px 0 #92400e;
+        }
+
+        /* Primary CTA Button 3D */
+        .btn-start {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            box-shadow: 0 6px 0 #065f46, 0 0 25px rgba(16, 185, 129, 0.45);
+            transition: all 0.15s ease;
+        }
+        .btn-start:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+        .btn-start:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #065f46;
+        }
+
+        /* Animations */
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+        .animate-pulse-fast {
+            animation: pulseGlow 1.2s infinite ease-in-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(168, 85, 247, 0.5);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Top Navigation / Sound Toggle -->
+    <header class="w-full px-4 py-3 flex items-center justify-between max-w-6xl mx-auto z-20">
+        <div class="flex items-center gap-2">
+            <span class="bg-purple-600/40 border border-purple-400/30 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase text-purple-200">
+                SMK Kelas X • SAS Genap
+            </span>
+        </div>
+        <button id="soundToggleBtn" onclick="toggleSound()" class="flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/15 px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer">
+            <span id="soundIcon">🔊</span>
+            <span id="soundLabel" class="hidden sm:inline">Suara Aktif</span>
+        </button>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="flex-1 flex flex-col items-center justify-center px-4 pb-8 max-w-5xl w-full mx-auto">
+
+        <!-- ================= SCREEN 1: START SCREEN ================= -->
+        <section id="startScreen" class="w-full max-w-xl bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-8 shadow-2xl text-center animate-slide-up">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-fuchsia-500 to-indigo-600 shadow-lg mb-4 text-3xl">
+                ⚡
+            </div>
+            <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight mb-2 bg-gradient-to-r from-white via-purple-200 to-fuchsia-200 bg-clip-text text-transparent">
+                SAS Bahasa Inggris Kelas X
+            </h1>
+            <p class="text-purple-200/80 text-sm sm:text-base mb-6">
+                Latihan soal interaktif bergaya Quizizz berdasarkan Kisi-Kisi Resmi Semester Genap.
+            </p>
+
+            <!-- Nickname Input -->
+            <div class="text-left mb-5">
+                <label for="playerNameInput" class="block text-xs font-bold uppercase tracking-wider text-purple-300 mb-2">
+                    Nama Pemain / Nickname
+                </label>
+                <input type="text" id="playerNameInput" value="Player 1" maxlength="20" placeholder="Masukkan namamu..."
+                    class="w-full px-4 py-3 rounded-xl bg-black/30 border border-purple-400/30 text-white font-bold focus:outline-none focus:border-fuchsia-400 focus:ring-2 focus:ring-fuchsia-500/30 transition">
+            </div>
+
+            <!-- Topic Mode Selector -->
+            <div class="text-left mb-5">
+                <label class="block text-xs font-bold uppercase tracking-wider text-purple-300 mb-2">
+                    Pilih Paket Materi
+                </label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="topicSelector">
+                    <button type="button" onclick="selectTopic('ALL')" data-topic="ALL"
+                        class="topic-btn active-topic flex items-center justify-between p-3 rounded-xl border-2 border-fuchsia-400 bg-fuchsia-500/25 text-left font-bold text-sm transition cursor-pointer">
+                        <span>🎯 Semua Materi (15 Soal)</span>
+                        <span class="text-xs bg-fuchsia-500 px-2 py-0.5 rounded-md">Lengkap</span>
+                    </button>
+                    <button type="button" onclick="selectTopic('RECOUNT')" data-topic="RECOUNT"
+                        class="topic-btn flex items-center justify-between p-3 rounded-xl border-2 border-white/10 bg-black/25 hover:bg-white/10 text-left font-semibold text-sm transition cursor-pointer">
+                        <span>🛠️ Recount & Past Tense</span>
+                        <span class="text-xs text-purple-300">6 Soal</span>
+                    </button>
+                    <button type="button" onclick="selectTopic('DESCRIPTIVE')" data-topic="DESCRIPTIVE"
+                        class="topic-btn flex items-center justify-between p-3 rounded-xl border-2 border-white/10 bg-black/25 hover:bg-white/10 text-left font-semibold text-sm transition cursor-pointer">
+                        <span>🏸 Descriptive Text</span>
+                        <span class="text-xs text-purple-300">4 Soal</span>
+                    </button>
+                    <button type="button" onclick="selectTopic('PROCEDURE')" data-topic="PROCEDURE"
+                        class="topic-btn flex items-center justify-between p-3 rounded-xl border-2 border-white/10 bg-black/25 hover:bg-white/10 text-left font-semibold text-sm transition cursor-pointer">
+                        <span>🥗 Procedure Text</span>
+                        <span class="text-xs text-purple-300">5 Soal</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Timer Mode Selector -->
+            <div class="text-left mb-7">
+                <label class="block text-xs font-bold uppercase tracking-wider text-purple-300 mb-2">
+                    Pengaturan Waktu
+                </label>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" onclick="selectTimerMode(true)" id="timerModeOn"
+                        class="p-2.5 rounded-xl border-2 border-emerald-400 bg-emerald-500/25 font-bold text-xs sm:text-sm text-white transition cursor-pointer">
+                        ⏱️ Timer Aktif (Seru)
+                    </button>
+                    <button type="button" onclick="selectTimerMode(false)" id="timerModeOff"
+                        class="p-2.5 rounded-xl border-2 border-white/10 bg-black/25 hover:bg-white/10 font-semibold text-xs sm:text-sm text-purple-200 transition cursor-pointer">
+                        ☕ Mode Santai (Tanpa Timer)
+                    </button>
+                </div>
+            </div>
+
+            <button onclick="startQuiz()" class="btn-start w-full py-4 rounded-2xl font-display font-extrabold text-lg sm:text-xl tracking-wide text-white cursor-pointer">
+                MULAI KUIS 🚀
+            </button>
+        </section>
+
+        <!-- ================= SCREEN 2: QUIZ GAMEPLAY ================= -->
+        <section id="quizScreen" class="hidden w-full flex-col gap-4">
+
+            <!-- Top HUD Bar -->
+            <div class="bg-black/35 backdrop-blur-md border border-white/10 rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+                <!-- Progress & Topic Badge -->
+                <div class="flex items-center gap-3">
+                    <div class="bg-white/15 px-3.5 py-1.5 rounded-xl font-extrabold text-sm sm:text-base">
+                        <span id="questionCounter">1/15</span>
+                    </div>
+                    <span id="topicBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-500/40 border border-indigo-400/30 text-indigo-200">
+                        Recount Text
+                    </span>
+                </div>
+
+                <!-- Streak & Score -->
+                <div class="flex items-center gap-3 sm:gap-5">
+                    <div id="streakBox" class="flex items-center gap-1.5 bg-orange-500/20 border border-orange-400/30 px-3 py-1.5 rounded-xl transition-transform">
+                        <span class="text-base">🔥</span>
+                        <span id="streakText" class="font-extrabold text-sm text-orange-300">Streak 0</span>
+                    </div>
+                    <div class="bg-emerald-500/20 border border-emerald-400/30 px-3.5 py-1.5 rounded-xl flex items-center gap-1.5">
+                        <span class="text-xs text-emerald-300 font-bold uppercase">Skor</span>
+                        <span id="scoreText" class="font-extrabold text-base sm:text-lg text-emerald-300">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Countdown Timer Bar -->
+            <div id="timerWrapper" class="w-full h-2.5 bg-black/40 rounded-full overflow-hidden border border-white/10">
+                <div id="timerBar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 transition-all duration-200 ease-linear" style="width: 100%;"></div>
+            </div>
+
+            <!-- Question & Reading Passage Card -->
+            <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-5 sm:p-7 shadow-xl">
+                <!-- Optional Passage Box -->
+                <div id="passageContainer" class="hidden mb-4 p-4 rounded-2xl bg-black/35 border-l-4 border-fuchsia-400 text-purple-100 text-sm sm:text-base leading-relaxed max-h-48 overflow-y-auto">
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-fuchsia-300 mb-1.5">📖 Bacaan Teks (Bahasa Inggris):</div>
+                    <div id="passageText"></div>
+                </div>
+
+                <!-- Question Prompt -->
+                <h2 id="questionText" class="font-display text-lg sm:text-2xl font-bold text-white leading-snug">
+                    Memuat soal...
+                </h2>
+            </div>
+
+            <!-- 4 Quizizz Answer Cards -->
+            <div id="optionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 mt-1">
+                <!-- Rendered dynamically via JS -->
+            </div>
+
+            <!-- Power-Ups / Lifelines Bar -->
+            <div class="flex items-center justify-between bg-black/30 border border-white/10 rounded-2xl px-4 py-2.5 mt-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-purple-300">Bantuan (1x Pakai):</span>
+                <div class="flex items-center gap-2.5">
+                    <button id="powerup5050" onclick="useFiftyFifty()" class="flex items-center gap-1.5 bg-sky-600/40 hover:bg-sky-500/60 disabled:opacity-35 disabled:cursor-not-allowed border border-sky-400/40 px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer">
+                        <span>✂️</span>
+                        <span>50:50</span>
+                    </button>
+                    <button id="powerup2x" onclick="useDoublePoints()" class="flex items-center gap-1.5 bg-amber-600/40 hover:bg-amber-500/60 disabled:opacity-35 disabled:cursor-not-allowed border border-amber-400/40 px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer">
+                        <span>⚡</span>
+                        <span>2x Poin</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Immediate Feedback & Explanation Panel -->
+            <div id="feedbackPanel" class="hidden rounded-3xl p-5 border-2 shadow-2xl animate-slide-up">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2.5 mb-1.5">
+                            <span id="feedbackIcon" class="text-2xl">🎉</span>
+                            <h3 id="feedbackTitle" class="font-display font-extrabold text-xl">BENAR! +850 pts</h3>
+                        </div>
+                        <p id="feedbackExplanation" class="text-sm sm:text-base text-white/95 leading-relaxed">
+                            Penjelasan jawaban muncul di sini.
+                        </p>
+                    </div>
+                    <button onclick="nextQuestion()" class="shrink-0 bg-white text-purple-950 hover:bg-purple-100 font-extrabold px-6 py-3.5 rounded-2xl shadow-lg transition transform hover:scale-105 active:scale-95 cursor-pointer text-sm sm:text-base">
+                        Lanjut Soal Berikutnya ➡️
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ================= SCREEN 3: END SUMMARY & REVIEW ================= -->
+        <section id="endScreen" class="hidden w-full max-w-3xl flex-col gap-5 animate-slide-up">
+            <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-8 text-center shadow-2xl">
+                <div class="text-5xl mb-3">🏆</div>
+                <p id="endPlayerName" class="text-sm font-bold uppercase tracking-widest text-fuchsia-300 mb-1">Player 1</p>
+                <h2 id="endRankTitle" class="font-display text-2xl sm:text-3xl font-extrabold text-white mb-6">
+                    Master SAS Bahasa Inggris!
+                </h2>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-6">
+                    <div class="bg-black/30 border border-white/10 rounded-2xl p-3.5">
+                        <div class="text-xs text-purple-300 font-bold uppercase mb-1">Total Skor</div>
+                        <div id="finalScore" class="font-display text-xl sm:text-2xl font-extrabold text-emerald-400">0</div>
+                    </div>
+                    <div class="bg-black/30 border border-white/10 rounded-2xl p-3.5">
+                        <div class="text-xs text-purple-300 font-bold uppercase mb-1">Akurasi</div>
+                        <div id="finalAccuracy" class="font-display text-xl sm:text-2xl font-extrabold text-sky-400">0%</div>
+                    </div>
+                    <div class="bg-black/30 border border-white/10 rounded-2xl p-3.5">
+                        <div class="text-xs text-purple-300 font-bold uppercase mb-1">Benar / Salah</div>
+                        <div id="finalRatio" class="font-display text-xl sm:text-2xl font-extrabold text-fuchsia-300">0 / 0</div>
+                    </div>
+                    <div class="bg-black/30 border border-white/10 rounded-2xl p-3.5">
+                        <div class="text-xs text-purple-300 font-bold uppercase mb-1">Max Streak</div>
+                        <div id="finalStreak" class="font-display text-xl sm:text-2xl font-extrabold text-orange-400">🔥 0</div>
+                    </div>
+                </div>
+
+                <button onclick="resetToHome()" class="btn-start px-8 py-3.5 rounded-2xl font-display font-extrabold text-base sm:text-lg text-white cursor-pointer">
+                    Main Lagi 🔄
+                </button>
+            </div>
+
+            <!-- Question Review List -->
+            <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-5 sm:p-6">
+                <h3 class="font-display font-extrabold text-lg mb-4 flex items-center gap-2">
+                    <span>📋</span> Pembahasan Lengkap & Rumus Jawaban
+                </h3>
+                <div id="reviewList" class="flex flex-col gap-3.5 max-h-96 overflow-y-auto pr-1">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+// ... existing code ... -->
+        // ==========================================
+        // 2. BANK SOAL (TEKS INGGRIS, PERTANYAAN & OPSI INDO)
+        // ==========================================
+        const allQuestions = [
+            {
+                id: 1,
+                category: 'RECOUNT',
+                badge: 'Recount Text • Kisi No. 1',
+                timeLimit: 45,
+                passage: "Last month, I started my internship at an automotive workshop. On my second day, I forgot to turn off the car engine before checking the oil. Instead of yelling at me, my supervisor calmly turned off the engine, showed me the safety checklist on the wall, and explained why following safety rules prevents fatal accidents.",
+                question: "Berdasarkan respons supervisor pada teks di atas, bagaimana gaya kepemimpinannya?",
+                options: [
+                    "Tenang, mendidik (edukatif), dan suportif",
+                    "Tegas, emosional, dan tidak sabaran",
+                    "Cuek dan tidak peduli terhadap keselamatan kerja",
+                    "Sombong dan suka menyalahkan anak magang"
+                ],
+                correctIndex: 0,
+                explanation: "Petunjuk Teks: Supervisor tidak memarahi ('instead of yelling at me'), melainkan mematikan mesin dengan tenang ('calmly') dan menjelaskan alasan aturan keselamatan. Artinya gaya kepemimpinannya tenang, mendidik, dan suportif."
+            },
+            {
+                id: 2,
+                category: 'RECOUNT',
+                badge: 'Recount Text • Kisi No. 2 & 9',
+                timeLimit: 40,
+                passage: "Before operating the hydraulic press machine in the school workshop, students must inspect the emergency stop button, wear safety goggles, and ensure the work area is completely clear of loose tools. Ignoring these steps can cause severe hand injuries or machine damage.",
+                question: "Tindakan prosedural apa yang WAJIB dilakukan sebelum mengoperasikan mesin pada teks di atas?",
+                options: [
+                    "Langsung menyalakan mesin dengan kecepatan penuh",
+                    "Memeriksa tombol darurat (emergency stop) dan memakai kacamata pelindung",
+                    "Meletakkan kunci pas di dekat area mesin yang bergerak",
+                    "Meminta teman menahan pelat besi menggunakan tangan kosong"
+                ],
+                correctIndex: 1,
+                explanation: "Petunjuk Teks: Kalimat 'Before operating... students must inspect the emergency stop button, wear safety goggles...' menjelaskan langkah wajib sebelum mesin dinyalakan agar terhindar dari cedera."
+            },
+            {
+                id: 3,
+                category: 'RECOUNT',
+                badge: 'Recount Text • Kisi No. 6',
+                timeLimit: 40,
+                passage: "(1) Last semester, I joined a 3-month internship at a computer network company in Bekasi. (2) During the first week, I learned how to crimp LAN cables. (3) Later, I helped technicians troubleshoot router connections. (4) Overall, it was an unforgettable learning experience.",
+                question: "Kalimat nomor berapakah yang merupakan bagian ORIENTATION (pengenalan) dari teks Recount di atas?",
+                options: [
+                    "Kalimat (1)",
+                    "Kalimat (2)",
+                    "Kalimat (3)",
+                    "Kalimat (4)"
+                ],
+                correctIndex: 0,
+                explanation: "Rumus Struktur Recount: Orientation selalu di awal paragraf dan menjawab Siapa (I), Kapan (Last semester), dan Di mana (computer network company in Bekasi) peristiwa terjadi."
+            },
+            {
+                id: 4,
+                category: 'RECOUNT',
+                badge: 'Simple Past Tense • Kisi No. 7',
+                timeLimit: 30,
+                passage: null,
+                question: "Lengkapi kalimat Simple Past Tense berikut dengan tepat:\n'The network technicians _____ exhausted because the main server _____ down for five hours last night.'",
+                options: [
+                    "was – were",
+                    "were – was",
+                    "was – was",
+                    "were – were"
+                ],
+                correctIndex: 1,
+                explanation: "Rumus Simple Past Nominal (S + was/were + Kata Sifat): 'The network technicians' adalah subjek jamak (lebih dari satu orang) sehingga memakai 'were', sedangkan 'the main server' tunggal (it) sehingga memakai 'was'."
+            },
+            {
+                id: 5,
+                category: 'RECOUNT',
+                badge: 'Simple Past Tense • Kisi No. 8',
+                timeLimit: 30,
+                passage: null,
+                question: "Ubahlah kalimat positif ini menjadi kalimat NEGATIF yang benar:\n'The IT team detected the malware early.'",
+                options: [
+                    "The IT team did not detected the malware early.",
+                    "The IT team does not detect the malware early.",
+                    "The IT team did not detect the malware early.",
+                    "The IT team was not detect the malware early."
+                ],
+                correctIndex: 2,
+                explanation: "Rumus Simple Past Negatif: S + did not + Verb 1. Karena sudah memakai 'did not', kata kerja 'detected' (V2) WAJIB kembali ke bentuk dasar 'detect' (V1)."
+            },
+            {
+                id: 6,
+                category: 'RECOUNT',
+                badge: 'Recount Insiden IT • Kisi No. 10-12',
+                timeLimit: 45,
+                passage: "Last Tuesday, a phishing email infected one workstation in the finance office with ransomware. As soon as the alert popped up, the IT administrator unplugged the workstation's LAN cable and disconnected it from Wi-Fi before backing up clean files on the main server.",
+                question: "Mengapa administrator IT langsung mencabut kabel LAN dan memutus Wi-Fi komputer yang terinfeksi?",
+                options: [
+                    "Supaya komputer berjalan lebih cepat saat jam istirahat",
+                    "Untuk mencegah ransomware menyebar ke server utama dan komputer lain dalam jaringan",
+                    "Untuk menghapus seluruh data keuangan kantor secara permanen",
+                    "Untuk mengecek apakah kata sandi Wi-Fi masih berfungsi"
+                ],
+                correctIndex: 1,
+                explanation: "Logika Jaringan: Memutus koneksi jaringan (isolasi perangkat) saat serangan siber bertujuan mencegah virus/ransomware menular melalui jaringan lokal ke server utama."
+            },
+            {
+                id: 7,
+                category: 'DESCRIPTIVE',
+                badge: 'Descriptive Text • Kisi No. 14',
+                timeLimit: 40,
+                passage: "Anthony Sinisuka Ginting is one of Indonesia's finest men's singles badminton players. On the court, he is famous for his explosive speed, agile footwork, and deceptive net shots that frequently leave his opponents off-balance.",
+                question: "Ciri khas gaya permainan apa yang membuat Anthony Ginting unggul di lapangan berdasarkan teks?",
+                options: [
+                    "Gaya bermain lambat dan hanya menunggu bola lawan",
+                    "Kecepatan eksplosif, gerakan kaki lincah, dan pukulan net yang mengecoh lawan",
+                    "Teriakan keras untuk menakut-nakuti lawan di setiap poin",
+                    "Postur tubuh tinggi besar dan pukulan smash pelan"
+                ],
+                correctIndex: 1,
+                explanation: "Petunjuk Teks: Kalimat kedua menyebutkan keunggulan Ginting di lapangan ('On the court'): 'explosive speed' (kecepatan eksplosif), 'agile footwork' (langkah kaki lincah), dan 'deceptive net shots' (pukulan net mengecoh)."
+            },
+            {
+                id: 8,
+                category: 'DESCRIPTIVE',
+                badge: 'Descriptive Text • Kisi No. 15',
+                timeLimit: 40,
+                passage: "Despite his fierce and aggressive aura during international tournaments, Anthony Ginting is known as a very humble, quiet, and polite person off the court. He always greets fans warmly and respects his seniors.",
+                question: "Bagaimana sifat kepribadian Anthony Ginting ketika berada di luar lapangan?",
+                options: [
+                    "Agresif dan galak kepada semua orang",
+                    "Sombong dan sulit didekati penggemar",
+                    "Rendah hati, tenang (pendiam), dan sopan",
+                    "Berisik dan suka pamer prestasi"
+                ],
+                correctIndex: 2,
+                explanation: "Petunjuk Teks: Di luar lapangan ('off the court'), sifatnya berkebalikan dengan gaya mainnya yang agresif, yaitu 'humble' (rendah hati), 'quiet' (tenang), dan 'polite' (sopan)."
+            },
+            {
+                id: 9,
+                category: 'DESCRIPTIVE',
+                badge: 'Descriptive Text • Kisi No. 36 & 37',
+                timeLimit: 45,
+                passage: "Padel is a fast-paced racket sport played in doubles on an enclosed court surrounded by glass walls and metal mesh. Unlike in tennis, players can hit the ball after it bounces off the glass walls. Because it is played in pairs in a compact space, constant communication and teamwork are essential to avoid collisions and win points.",
+                question: "Apa fungsi utama dinding kaca (glass walls) pada lapangan olahraga padel menurut teks?",
+                options: [
+                    "Menghalangi penonton agar tidak bisa melihat jalannya pertandingan",
+                    "Menghentikan permainan setiap kali bola menyentuh dinding",
+                    "Memantulkan bola kembali ke area permainan agar reli terus berlanjut",
+                    "Melindungi pemain dari sinar matahari secara langsung"
+                ],
+                correctIndex: 2,
+                explanation: "Petunjuk Teks: Pemain boleh memukul bola setelah memantul dari dinding kaca ('after it bounces off the glass walls'), sehingga permainan tetap berlanjut seru."
+            },
+            {
+                id: 10,
+                category: 'DESCRIPTIVE',
+                badge: 'Descriptive Text • Kisi No. 45',
+                timeLimit: 45,
+                passage: "Our school library is spacious, air-conditioned, and filled with thousands of reference books and digital computers. However, lately some students chat loudly and leave books scattered on the tables, making it hard for others to concentrate.",
+                question: "Jika kamu diminta memberi solusi agar perpustakaan kembali nyaman belajar berdasarkan masalah di teks, tindakan mana yang paling tepat?",
+                options: [
+                    "Mematikan AC perpustakaan agar siswa cepat pulang",
+                    "Menjaga ketenangan (tidak mengobrol keras) dan mengembalikan buku ke rak setelah dibaca",
+                    "Melarang seluruh siswa masuk ke ruang perpustakaan",
+                    "Memindahkan semua komputer ke kantin sekolah"
+                ],
+                correctIndex: 1,
+                explanation: "Analisis Masalah & Solusi: Masalah di teks adalah siswa mengobrol keras ('chat loudly') dan buku berantakan ('leave books scattered'). Solusinya adalah menjaga ketenangan dan merapikan kembali buku setelah dipakai."
+            },
+            {
+                id: 11,
+                category: 'PROCEDURE',
+                badge: 'Procedure Text • Kisi No. 21',
+                timeLimit: 40,
+                passage: "Ways to Shape Your Biceps and Triceps: Stand straight with your feet shoulder-width apart. Keep your elbows tucked close to your ribs and avoid swinging your back when lifting the dumbbells. Proper posture ensures the tension stays on your arm muscles and prevents lower back injury.",
+                question: "Mengapa sangat penting mengikuti instruksi postur tubuh secara tepat saat latihan beban menurut teks?",
+                options: [
+                    "Supaya latihan selesai dalam waktu kurang dari satu menit",
+                    "Agar beban fokus melatih otot lengan dan mencegah cedera punggung bawah",
+                    "Supaya barbel terasa jauh lebih berat dari aslinya",
+                    "Untuk melatih otot kaki sebagai pengganti otot lengan"
+                ],
+                correctIndex: 1,
+                explanation: "Hubungan Sebab-Akibat: Kalimat terakhir menjelaskan bahwa postur yang tepat ('Proper posture') memastikan kontraksi otot lengan efektif dan mencegah cedera punggung bawah ('prevents lower back injury')."
+            },
+            {
+                id: 12,
+                category: 'PROCEDURE',
+                badge: 'Procedure Text • Kisi No. 22',
+                timeLimit: 30,
+                passage: null,
+                question: "Perhatikan kalimat instruksi berikut:\n'Hold the barbell firmly and keep your wrists IN LINE WITH your forearms.'\nApa padanan makna paling tepat dari frasa 'IN LINE WITH' dalam konteks gerakan fisik?",
+                options: [
+                    "Diputar berlawanan arah",
+                    "Sejajar / lurus dengan",
+                    "Jauh di belakang",
+                    "Lebih rendah dari"
+                ],
+                correctIndex: 1,
+                explanation: "Kosakata Konteks: Dalam instruksi olahraga/postur tubuh, frasa 'in line with' berarti sejajar atau lurus dengan ('parallel / aligned with')."
+            },
+            {
+                id: 13,
+                category: 'PROCEDURE',
+                badge: 'Procedure Text • Kisi No. 23 & 28',
+                timeLimit: 45,
+                passage: "How to Use Fruits and Vegetables to Manage Weight: Fruits and vegetables are rich in water and dietary fiber. Because water and fiber add volume and weight to your meal without adding many calories, replacing half of your white rice and fried meat with steamed vegetables helps you feel full longer while cutting calories.",
+                question: "Apa alasan ilmiah mengapa buah dan sayur efektif membantu mengontrol kalori tanpa bikin lapar?",
+                options: [
+                    "Karena mengandung kadar gula dan lemak jenuh yang sangat tinggi",
+                    "Karena kandungan air dan seratnya menambah volume makanan sehingga kenyang lebih lama dengan kalori rendah",
+                    "Karena buah dan sayur menghentikan kerja lambung dalam mencerna makanan",
+                    "Karena menggantikan kebutuhan tubuh untuk minum air putih"
+                ],
+                correctIndex: 1,
+                explanation: "Alasan Ilmiah: Kandungan air ('water') dan serat ('fiber') menambah volume makanan di lambung sehingga memberi rasa kenyang lebih lama namun tetap rendah kalori."
+            },
+            {
+                id: 14,
+                category: 'PROCEDURE',
+                badge: 'Procedure Text • Kisi No. 31 & 32',
+                timeLimit: 40,
+                passage: "How to Do Intermittent Fasting (16/8 Method) Safely: Fast for 16 hours and eat within an 8-hour window. During the fasting hours, drink plenty of plain water or unsweetened tea to stay hydrated and control hunger. When breaking your fast, start with light, nutrient-dense foods like soup, fruits, or lean protein instead of heavy fried foods.",
+                question: "Berdasarkan teks puasa 16/8 tersebut, apa aturan yang tepat saat jam puasa dan saat membatalkan puasa?",
+                options: [
+                    "Minum teh manis saat puasa, lalu makan gorengan porsi besar saat berbuka",
+                    "Minum air putih/teh tawar saat puasa agar terhidrasi, dan berbuka dengan makanan ringan bergizi",
+                    "Tidak boleh minum air putih sama sekali selama 16 jam penuh",
+                    "Langsung makan makanan cepat saji tinggi gula begitu jam puasa selesai"
+                ],
+                correctIndex: 1,
+                explanation: "Petunjuk Teks: Saat jam puasa dianjurkan minum air putih atau teh tawar ('plain water or unsweetened tea'), dan saat berbuka ('breaking your fast') dimulai dengan makanan ringan bergizi seperti sup, buah, atau protein tanpa lemak."
+            },
+            {
+                id: 15,
+                category: 'PROCEDURE',
+                badge: 'Procedure Grammar • Kisi No. 43 & 44',
+                timeLimit: 35,
+                passage: "How to Make a Healthy Vegetable Salad:\n1. Wash all fresh vegetables thoroughly under running water.\n2. Chop the lettuce, cucumber, and cherry tomatoes into bite-sized pieces.",
+                question: "Mengapa langkah 1 dan 2 diawali kata kerja dasar ('Wash', 'Chop') tanpa subjek di depannya?",
+                options: [
+                    "Karena kejadian tersebut sudah berlalu di masa lampau",
+                    "Karena teks prosedur memakai kalimat perintah (imperative) untuk memberi instruksi langsung dan jelas",
+                    "Karena penulis lupa menuliskan subjek 'You' di awal kalimat",
+                    "Karena kata 'Wash' dan 'Chop' berfungsi sebagai kata benda"
+                ],
+                correctIndex: 1,
+                explanation: "Rumus Tata Bahasa Procedure: Teks prosedur menggunakan kalimat perintah (Imperative Sentence) yang diawali Verb 1 murni tanpa subjek agar instruksi tersampaikan secara langsung, tegas, dan mudah diikuti."
+            }
+        ];
+
+        // ==========================================
+        // 3. GAME STATE & VARIABLES
+        // ==========================================
+        let selectedTopic = 'ALL';
+        let timerEnabled = true;
+        let activeQuestions = [];
+        let currentIdx = 0;
+        let score = 0;
+        let streak = 0;
+        let maxStreak = 0;
+        let correctCount = 0;
+        let userHistory = [];
+
+        let timerInterval = null;
+        let timeLeft = 30;
+        let maxTime = 30;
+        let isAnswered = false;
+
+        // Power-up states
+        let used5050 = false;
+        let used2x = false;
+        let doublePointsActive = false;
+
+        const cardStyles = [
+            { class: 'card-red', shape: '▲' },
+            { class: 'card-blue', shape: '◆' },
+            { class: 'card-teal', shape: '●' },
+            { class: 'card-amber', shape: '■' }
+        ];
+
+        // ==========================================
+        // 4. NAVIGATION & SETUP FUNCTIONS
+        // ==========================================
+        function selectTopic(topic) {
+            playSound('click');
+            selectedTopic = topic;
+            document.querySelectorAll('.topic-btn').forEach(btn => {
+                if (btn.dataset.topic === topic) {
+                    btn.classList.remove('border-white/10', 'bg-black/25', 'font-semibold');
+                    btn.classList.add('border-fuchsia-400', 'bg-fuchsia-500/25', 'font-bold');
+                } else {
+                    btn.classList.add('border-white/10', 'bg-black/25', 'font-semibold');
+                    btn.classList.remove('border-fuchsia-400', 'bg-fuchsia-500/25', 'font-bold');
+                }
+            });
+        }
+
+        function selectTimerMode(isOn) {
+            playSound('click');
+            timerEnabled = isOn;
+            const onBtn = document.getElementById('timerModeOn');
+            const offBtn = document.getElementById('timerModeOff');
+
+            if (isOn) {
+                onBtn.className = 'p-2.5 rounded-xl border-2 border-emerald-400 bg-emerald-500/25 font-bold text-xs sm:text-sm text-white transition cursor-pointer';
+                offBtn.className = 'p-2.5 rounded-xl border-2 border-white/10 bg-black/25 hover:bg-white/10 font-semibold text-xs sm:text-sm text-purple-200 transition cursor-pointer';
+            } else {
+                offBtn.className = 'p-2.5 rounded-xl border-2 border-sky-400 bg-sky-500/25 font-bold text-xs sm:text-sm text-white transition cursor-pointer';
+                onBtn.className = 'p-2.5 rounded-xl border-2 border-white/10 bg-black/25 hover:bg-white/10 font-semibold text-xs sm:text-sm text-purple-200 transition cursor-pointer';
+            }
+        }
+
+        function startQuiz() {
+            playSound('click');
+            const nameVal = document.getElementById('playerNameInput').value.trim();
+            const playerName = nameVal || 'Player 1';
+            document.getElementById('endPlayerName').textContent = playerName;
+
+            // Filter questions
+            if (selectedTopic === 'ALL') {
+                activeQuestions = [...allQuestions];
+            } else {
+                activeQuestions = allQuestions.filter(q => q.category === selectedTopic);
+            }
+
+            // Reset stats
+            currentIdx = 0;
+            score = 0;
+            streak = 0;
+            maxStreak = 0;
+            correctCount = 0;
+            userHistory = [];
+            used5050 = false;
+            used2x = false;
+            doublePointsActive = false;
+
+            document.getElementById('powerup5050').disabled = false;
+            document.getElementById('powerup2x').disabled = false;
+            document.getElementById('powerup2x').classList.remove('ring-2', 'ring-amber-300');
+
+            // Show or hide timer bar based on mode
+            const timerWrapper = document.getElementById('timerWrapper');
+            if (timerEnabled) {
+                timerWrapper.classList.remove('hidden');
+            } else {
+                timerWrapper.classList.add('hidden');
+            }
+
+            // Switch screens
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('endScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+            document.getElementById('quizScreen').classList.add('flex');
+
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            doublePointsActive = false;
+            document.getElementById('powerup2x').classList.remove('ring-2', 'ring-amber-300', 'bg-amber-500');
+            document.getElementById('feedbackPanel').classList.add('hidden');
+
+            const q = activeQuestions[currentIdx];
+
+            // Update HUD
+            document.getElementById('questionCounter').textContent = `${currentIdx + 1}/${activeQuestions.length}`;
+            document.getElementById('topicBadge').textContent = q.badge;
+            updateScoreAndStreakHUD();
+
+            // Passage handling
+            const passageBox = document.getElementById('passageContainer');
+            const passageText = document.getElementById('passageText');
+            if (q.passage) {
+                passageText.textContent = q.passage;
+                passageBox.classList.remove('hidden');
+            } else {
+                passageBox.classList.add('hidden');
+            }
+
+            // Question text
+            document.getElementById('questionText').innerText = q.question;
+
+            // Render Options
+            const grid = document.getElementById('optionsGrid');
+            grid.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const style = cardStyles[idx];
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `optionBtn_${idx}`;
+                btn.onclick = () => submitAnswer(idx);
+                btn.className = `quiz-card ${style.class} w-full p-4 sm:p-5 rounded-2xl text-left flex items-center gap-3.5 text-white font-bold text-sm sm:text-base cursor-pointer`;
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-lg bg-black/25 flex items-center justify-center shrink-0 text-sm font-extrabold">
+                        ${style.shape}
+                    </span>
+                    <span class="leading-snug">${optText}</span>
+                `;
+                grid.appendChild(btn);
+            });
+
+            // Start Timer if enabled
+            clearInterval(timerInterval);
+            if (timerEnabled) {
+                startTimer(q.timeLimit);
+            }
+        }
+
+        function startTimer(seconds) {
+            clearInterval(timerInterval);
+            maxTime = seconds;
+            timeLeft = seconds;
+            const bar = document.getElementById('timerBar');
+            bar.style.width = '100%';
+
+            timerInterval = setInterval(() => {
+                timeLeft -= 0.2;
+                const pct = Math.max(0, (timeLeft / maxTime) * 100);
+                bar.style.width = `${pct}%`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    handleTimeUp();
+                }
+            }, 200);
+        }
+
+        // ==========================================
+        // 5. POWER-UPS (50:50 & 2X POINTS)
+        // ==========================================
+        function useFiftyFifty() {
+            if (used5050 || isAnswered) return;
+            playSound('powerup');
+            used5050 = true;
+            document.getElementById('powerup5050').disabled = true;
+
+            const q = activeQuestions[currentIdx];
+            const wrongIndices = [0, 1, 2, 3].filter(i => i !== q.correctIndex);
+            wrongIndices.sort(() => Math.random() - 0.5);
+            const toHide = wrongIndices.slice(0, 2);
+
+            toHide.forEach(idx => {
+                const btn = document.getElementById(`optionBtn_${idx}`);
+                if (btn) {
+                    btn.disabled = true;
+                    btn.style.opacity = '0.2';
+                    btn.style.pointerEvents = 'none';
+                }
+            });
+        }
+
+        function useDoublePoints() {
+            if (used2x || isAnswered) return;
+            playSound('powerup');
+            used2x = true;
+            doublePointsActive = true;
+            const btn = document.getElementById('powerup2x');
+            btn.disabled = true;
+            btn.classList.add('ring-2', 'ring-amber-300', 'bg-amber-500');
+        }
+
+        // ==========================================
+        // 6. ANSWER SUBMISSION & FEEDBACK
+        // ==========================================
+        function submitAnswer(selectedIdx) {
+            if (isAnswered) return;
+            isAnswered = true;
+            clearInterval(timerInterval);
+
+            const q = activeQuestions[currentIdx];
+            const isCorrect = selectedIdx === q.correctIndex;
+
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById(`optionBtn_${i}`);
+                btn.disabled = true;
+                if (i === q.correctIndex) {
+                    btn.classList.add('ring-4', 'ring-white', 'brightness-110');
+                } else if (i === selectedIdx && !isCorrect) {
+                    btn.classList.add('opacity-60', 'animate-shake');
+                } else {
+                    btn.classList.add('opacity-35');
+                }
+            }
+
+            let pointsEarned = 0;
+            if (isCorrect) {
+                playSound('correct');
+                correctCount++;
+                streak++;
+                if (streak > maxStreak) maxStreak = streak;
+
+                const speedBonus = timerEnabled ? Math.round((timeLeft / maxTime) * 400) : 250;
+                const streakBonus = Math.min(streak * 50, 300);
+                pointsEarned = 600 + speedBonus + streakBonus;
+                if (doublePointsActive) pointsEarned *= 2;
+                score += pointsEarned;
+            } else {
+                playSound('wrong');
+                streak = 0;
+            }
+
+            updateScoreAndStreakHUD();
+
+            userHistory.push({
+                question: q.question,
+                userAnswer: q.options[selectedIdx],
+                correctAnswer: q.options[q.correctIndex],
+                isCorrect: isCorrect,
+                explanation: q.explanation
+            });
+
+            showFeedbackPanel(isCorrect, pointsEarned, q.explanation, false);
+        }
+
+        function handleTimeUp() {
+            if (isAnswered) return;
+            isAnswered = true;
+            playSound('wrong');
+            streak = 0;
+            updateScoreAndStreakHUD();
+
+            const q = activeQuestions[currentIdx];
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById(`optionBtn_${i}`);
+                btn.disabled = true;
+                if (i === q.correctIndex) {
+                    btn.classList.add('ring-4', 'ring-white');
+                } else {
+                    btn.classList.add('opacity-35');
+                }
+            }
+
+            userHistory.push({
+                question: q.question,
+                userAnswer: "Waktu Habis ⏰",
+                correctAnswer: q.options[q.correctIndex],
+                isCorrect: false,
+                explanation: q.explanation
+            });
+
+            showFeedbackPanel(false, 0, q.explanation, true);
+        }
+
+        function updateScoreAndStreakHUD() {
+            document.getElementById('scoreText').textContent = score.toLocaleString('id-ID');
+            const streakText = document.getElementById('streakText');
+            const streakBox = document.getElementById('streakBox');
+            streakText.textContent = `Streak ${streak}`;
+
+            if (streak >= 2) {
+                streakBox.classList.add('animate-pulse-fast', 'bg-orange-500/40');
+            } else {
+                streakBox.classList.remove('animate-pulse-fast', 'bg-orange-500/40');
+            }
+        }
+
+        function showFeedbackPanel(isCorrect, points, explanation, isTimeout) {
+            const panel = document.getElementById('feedbackPanel');
+            const icon = document.getElementById('feedbackIcon');
+            const title = document.getElementById('feedbackTitle');
+            const expText = document.getElementById('feedbackExplanation');
+
+            panel.classList.remove('hidden', 'bg-emerald-950/90', 'border-emerald-400', 'bg-rose-950/90', 'border-rose-400');
+
+            if (isCorrect) {
+                panel.classList.add('bg-emerald-950/90', 'border-emerald-400');
+                icon.textContent = doublePointsActive ? '⚡🎉' : '🎉';
+                title.textContent = `BENAR! +${points} poin`;
+                title.className = 'font-display font-extrabold text-xl text-emerald-300';
+            } else {
+                panel.classList.add('bg-rose-950/90', 'border-rose-400');
+                icon.textContent = isTimeout ? '⏰' : '❌';
+                title.textContent = isTimeout ? 'WAKTU HABIS!' : 'KURANG TEPAT!';
+                title.className = 'font-display font-extrabold text-xl text-rose-300';
+            }
+
+            expText.textContent = explanation;
+        }
+
+        function nextQuestion() {
+            playSound('click');
+            currentIdx++;
+            if (currentIdx < activeQuestions.length) {
+                loadQuestion();
+            } else {
+                showEndScreen();
+            }
+        }
+
+        // ==========================================
+        // 7. END SCREEN & REVIEW
+        // ==========================================
+        function showEndScreen() {
+            playSound('win');
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('flex');
+            document.getElementById('endScreen').classList.remove('hidden');
+            document.getElementById('endScreen').classList.add('flex');
+
+            const total = activeQuestions.length;
+            const wrongCount = total - correctCount;
+            const accuracy = Math.round((correctCount / total) * 100);
+
+            document.getElementById('finalScore').textContent = score.toLocaleString('id-ID');
+            document.getElementById('finalAccuracy').textContent = `${accuracy}%`;
+            document.getElementById('finalRatio').textContent = `${correctCount} ✅ / ${wrongCount} ❌`;
+            document.getElementById('finalStreak').textContent = `🔥 ${maxStreak}`;
+
+            let rank = "Pejuang SAS SMK 💪";
+            if (accuracy === 100) rank = "Grandmaster SAS Bahasa Inggris 👑";
+            else if (accuracy >= 80) rank = "Master SAS Bahasa Inggris 🏆";
+            else if (accuracy >= 60) rank = "Siap Tempur Ujian SAS 🚀";
+            document.getElementById('endRankTitle').textContent = rank;
+
+            const list = document.getElementById('reviewList');
+            list.innerHTML = '';
+
+            userHistory.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-2xl border ${item.isCorrect ? 'bg-emerald-950/40 border-emerald-500/40' : 'bg-rose-950/40 border-rose-500/40'}`;
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2 mb-1.5">
+                        <span class="text-xs font-extrabold uppercase tracking-wider ${item.isCorrect ? 'text-emerald-300' : 'text-rose-300'}">
+                            Soal #${index + 1} • ${item.isCorrect ? 'Benar ✅' : 'Salah ❌'}
+                        </span>
+                    </div>
+                    <p class="font-bold text-sm text-white mb-2 whitespace-pre-line">${item.question}</p>
+                    <div class="text-xs space-y-1 mb-2">
+                        <p class="text-purple-200">Jawabanmu: <span class="font-bold ${item.isCorrect ? 'text-emerald-300' : 'text-rose-300'}">${item.userAnswer}</span></p>
+                        ${!item.isCorrect ? `<p class="text-purple-200">Jawaban Benar: <span class="font-bold text-emerald-300">${item.correctAnswer}</span></p>` : ''}
+                    </div>
+                    <p class="text-xs text-white/85 bg-black/25 p-2.5 rounded-xl leading-relaxed">
+                        💡 ${item.explanation}
+                    </p>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function resetToHome() {
+            playSound('click');
+            document.getElementById('endScreen').classList.add('hidden');
+            document.getElementById('endScreen').classList.remove('flex');
+            document.getElementById('startScreen').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
